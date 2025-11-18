@@ -1,11 +1,12 @@
-from fcntl import FASYNC
-from os import terminal_size
+from operator import contains
 
-from aiogram.filters import Command
-from aiogram import types, Dispatcher, F
+from aiogram import F, Router
+from aiogram.filters import Command, StateFilter
+from aiogram import types, Dispatcher
 from aiogram.fsm.context import FSMContext
 from states.order_states import OrderStates
 
+router = Router()
 
 MENU = {
     "Qazilik": ["2 ta sasiskalik", "4 ta sasiskalik", "6 ta sasiskalik"],
@@ -73,13 +74,41 @@ async def show_cart_summary(message: types.Message, state: FSMContext):
 
 
 def register_handlers_cart(dp: Dispatcher):
-    dp.message.register(show_menu, F.text(contains="Menyu") | Command(commands=["menu"])) # placeholder
-    dp.message.register(
-        category_chosen,
-            F.text(startswith="Qzalilik") |
-            F.text(startswith="Salatlik") |
-            F.text(startswith="Kotletlik")
-            )
-    dp.message.register(item_chosen, state=OrderStates.choosing_quantity)
-    dp.message.register(quantity_received, state=OrderStates.confirming_order)
+    dp.include_router(router)
+
+
+@router.message(F.text(contains="Menyu") | Command(commands=["menu"]))
+async def show_menu(message):
+    ...
+
+
+@router.message(
+        F.text(startswith="Qzalilik") |
+        F.text(startswith="Salatlik") |
+        F.text(startswith="Kotletlik")
+)
+async def category_chosen(message):
+    ...
+
+
+@router.message(StateFilter(OrderStates.choosing_quantity))
+async def item_chosen(message, state: FSMContext):
+    ...
+
+
+@router.message(StateFilter(OrderStates.confirming_order))
+async def quantity_received(message, state: FSMContext):
+    ...
+
+
+# def register_handlers_cart(dp: Dispatcher):
+#     dp.message.register(show_menu, F.text(contains="Menyu") | Command(commands=["menu"])) # placeholder
+#     dp.message.register(
+#         category_chosen,
+#             F.text(startswith="Qzalilik") |
+#             F.text(startswith="Salatlik") |
+#             F.text(startswith="Kotletlik")
+#             )
+#     dp.message.register(item_chosen, state=OrderStates.choosing_quantity)
+#     dp.message.register(quantity_received, state=OrderStates.confirming_order)
 

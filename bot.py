@@ -12,8 +12,6 @@ from handlers import (start, order,
                       cart, payment, admin)     # noqa E402
 
 
-order.register_handlers_order(dp)
-
 # Bot va dispatcher yaratiladi
 bot = Bot(
     token=BOT_TOKEN,
