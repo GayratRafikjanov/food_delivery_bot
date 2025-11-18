@@ -8,6 +8,11 @@ from aiogram.client.bot import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage
 from config import BOT_TOKEN
+from handlers import (start, order,
+                      cart, payment, admin)     # noqa E402
+
+
+order.register_handlers_order(dp)
 
 # Bot va dispatcher yaratiladi
 bot = Bot(
@@ -18,8 +23,6 @@ bot = Bot(
 dp = Dispatcher(storage=MemoryStorage())
 
 # handlerlarni ro'yxatdan o'tkazamiz
-from handlers import start, order, cart, payment, admin     # noqa E402
-
 start.register_handlers_start(dp)
 order.register_handlers_order(dp)
 cart.register_handlers_cart(dp)
