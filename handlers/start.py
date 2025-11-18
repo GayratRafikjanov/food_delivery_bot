@@ -17,7 +17,8 @@ from utils import db
 async def start_handler(message: types.Message, state: FSMContext):
     db.init_db() # DB yaratilganini tekshirish
     await message.answer(
-        "Assalomu alaykum! Tilni tanlang / Выберите язык:",
+        "Assalomu alaykum 😊 "
+        "\nTilni tanlang / Выберите язык:",
                 reply_markup=language_kb()
     )
     await state.set_state(OrderStates.waiting_for_language)
